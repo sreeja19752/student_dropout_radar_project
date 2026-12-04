@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy import text
 from pathlib import Path
 
-from app.database import engine, Base, get_db
+from app.database import engine, Base, get_db, SessionLocal
 from app import models
 from app.routes.prediction import router as prediction_router
 from app.routes.dashboard import router as dashboard_router
@@ -23,6 +23,19 @@ app = FastAPI(
 @app.on_event("startup")
 def startup():
     Base.metadata.create_all(bind=engine)
+
+    # Seed the database from the bundled CSV only when it is empty.
+    # Existing production records are never overwritten.
+    try:
+        from app.models import StudentRecord
+        from app.import_data import import_students
+        with SessionLocal() as db:
+            has_records = db.query(StudentRecord).first() is not None
+        if not has_records:
+            import_students()
+    except Exception as exc:
+        # Keep the web process available so deployment logs can be inspected.
+        print(f"Initial student-data import skipped/failed: {exc}")
 
 
 # Connect frontend files
