@@ -16,8 +16,10 @@ from app.routes.risk_analysis import router as risk_analysis_router
 app = FastAPI(
     title="Student Dropout Radar",
     description="AI-powered Student Dropout Prediction System",
-    version="1.0.0"
+    version="1.0.0",
+    telemetry={"logs": False}
 )
+
 
 # Create database tables
 @app.on_event("startup")
