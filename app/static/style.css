@@ -1,0 +1,1216 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #070b16;
+    --panel: #10172a;
+    --panel2: #151e35;
+    --border: rgba(140, 160, 210, 0.15);
+    --text: #f4f6ff;
+    --muted: #8490ad;
+    --purple: #a78bfa;
+    --blue: #5b9bff;
+    --cyan: #45d9ed;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(ellipse at 75% 0%, rgba(91, 75, 190, 0.17), transparent 35%),
+        radial-gradient(ellipse at 10% 90%, rgba(35, 120, 180, 0.08), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 30px 20px;
+    background: rgba(10, 15, 30, 0.94);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 65px;
+}
+
+.brand-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 25px;
+    color: white;
+    background: linear-gradient(135deg, #9b75ff, #438bff);
+    box-shadow: 0 0 25px rgba(140, 110, 255, 0.45);
+}
+
+.brand h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    font-weight: 900;
+}
+
+.brand h2 span {
+    color: var(--purple);
+}
+
+.brand small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.nav-label {
+    color: #66728e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin: 0 0 16px 12px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar nav a {
+    text-decoration: none;
+    color: var(--muted);
+    padding: 15px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid transparent;
+    transition: 0.3s ease;
+}
+
+.sidebar nav a span {
+    font-size: 19px;
+    color: var(--purple);
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    color: white;
+    background: linear-gradient(100deg,
+        rgba(144, 108, 255, 0.22),
+        rgba(73, 130, 255, 0.09)
+    );
+    border-color: rgba(160, 130, 255, 0.22);
+    box-shadow: inset 3px 0 0 #9b7aff;
+    transform: translateX(3px);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 17px 12px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: rgba(30, 45, 70, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-bottom strong {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: #65e9ba;
+}
+
+.sidebar-bottom small {
+    display: block;
+    font-size: 9px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.online-indicator {
+    width: 9px;
+    height: 9px;
+    background: #40e5a0;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #40e5a0;
+}
+
+/* MAIN AREA */
+
+.main-content {
+    margin-left: 255px;
+    padding: 35px 45px;
+    width: calc(100% - 255px);
+    max-width: 1750px;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 38px;
+}
+
+.eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--purple);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.topbar h1 {
+    font-size: 24px;
+    letter-spacing: -0.7px;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.live-status {
+    font-size: 10px;
+    color: #5ee6b3;
+    border: 1px solid rgba(70, 220, 170, 0.25);
+    background: rgba(50, 200, 150, 0.08);
+    padding: 10px 14px;
+    border-radius: 30px;
+}
+
+.profile-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #9b75ff, #438bff);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    letter-spacing: -1px;
+    margin-bottom: 9px;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* STAT CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 19px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    padding: 23px;
+    min-height: 160px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    background: linear-gradient(145deg, #151e35, #0e1527);
+    position: relative;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    right: -45px;
+    top: -45px;
+    border-radius: 50%;
+    filter: blur(35px);
+    opacity: 0.3;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(160, 140, 255, 0.45);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+.purple-card::after {
+    background: #a78bfa;
+}
+
+.red-card::after {
+    background: #ff647c;
+}
+
+.blue-card::after {
+    background: #5b9bff;
+}
+
+.green-card::after {
+    background: #40e5a0;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    font-weight: 700;
+}
+
+.stat-icon {
+    font-size: 22px;
+    color: var(--purple);
+}
+
+.stat-card h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin-top: 19px;
+    margin-bottom: 7px;
+}
+
+.stat-card p {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.purple-card h2 { color: #b9a1ff; }
+.red-card h2 { color: #ff8295; }
+.blue-card h2 { color: #78aaff; }
+.green-card h2 { color: #58e4ad; }
+
+/* WELCOME BANNER */
+
+.welcome-card {
+    padding: 37px;
+    margin-bottom: 25px;
+    border-radius: 19px;
+    border: 1px solid rgba(154, 125, 255, 0.3);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(123, 91, 255, 0.35), transparent 30%),
+        linear-gradient(110deg, #1d2c55, #28204a 70%, #171b3a);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 10px 45px rgba(70, 65, 160, 0.13);
+}
+
+.welcome-card h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.welcome-card p:not(.eyebrow) {
+    max-width: 550px;
+    color: #c2c9e2;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* BUTTONS */
+
+button {
+    padding: 14px 21px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #a17aff, #528cff);
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(115, 110, 255, 0.3);
+    transition: 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 28px rgba(115, 110, 255, 0.5);
+    filter: brightness(1.15);
+}
+
+/* CONTENT PANELS */
+
+.content-card {
+    background: rgba(17, 26, 46, 0.88);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    padding: 29px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.content-card h3 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.content-card > .subtitle {
+    margin-top: 10px;
+}
+
+/* PREDICTION FORM */
+
+.prediction-panel {
+    max-width: 850px;
+}
+
+.prediction-form {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+input {
+    width: 290px;
+    padding: 15px;
+    background: #080f20;
+    color: white;
+    border: 1px solid #344361;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+input::placeholder {
+    color: #71809c;
+}
+
+#predictionResult {
+    margin-top: 25px;
+    color: #dce5ff;
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+#predictionResult h3 {
+    color: var(--purple);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 35px 0 15px;
+    color: #66738e;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+footer span {
+    color: var(--purple);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .main-content {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 18px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .sidebar nav a {
+        padding: 10px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 25px;
+    }
+
+    .prediction-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    input {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   STUDENTS TABLE - FUTURISTIC DESIGN
+===================================== */
+
+.student-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.student-controls input {
+    width: 320px;
+    max-width: 100%;
+}
+
+.student-controls select {
+    min-width: 180px;
+    padding: 15px;
+    background: #080f20;
+    color: #dce5ff;
+    border: 1px solid #344361;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.student-controls select:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.12);
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+    border: 1px solid rgba(140, 160, 210, 0.12);
+    border-radius: 12px;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+.student-table thead {
+    background: #192440;
+}
+
+.student-table th {
+    padding: 17px 18px;
+    text-align: left;
+    color: #9eacd0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.student-table td {
+    padding: 17px 18px;
+    color: #dce5ff;
+    font-size: 12px;
+    border-top: 1px solid rgba(140, 160, 210, 0.10);
+}
+
+.student-table tbody tr {
+    transition: 0.25s ease;
+}
+
+.student-table tbody tr:hover {
+    background: rgba(120, 110, 255, 0.08);
+}
+
+.student-table td:first-child {
+    color: #a78bfa;
+    font-weight: 700;
+}
+
+.outcome-badge {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.outcome-badge.dropout {
+    color: #ff8295;
+    background: rgba(255, 100, 124, 0.12);
+    border: 1px solid rgba(255, 100, 124, 0.25);
+}
+
+.outcome-badge.enrolled {
+    color: #78aaff;
+    background: rgba(91, 155, 255, 0.12);
+    border: 1px solid rgba(91, 155, 255, 0.25);
+}
+
+.outcome-badge.graduate {
+    color: #58e4ad;
+    background: rgba(64, 229, 160, 0.12);
+    border: 1px solid rgba(64, 229, 160, 0.25);
+}
+
+.outcome-badge.unknown {
+    color: #c5cce0;
+    background: rgba(150, 160, 180, 0.12);
+}
+
+#studentPagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.pagination-info {
+    color: #8490ad;
+    font-size: 11px;
+}
+
+.pagination-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.pagination-buttons span {
+    color: #c5cce0;
+    font-size: 11px;
+}
+
+.pagination-buttons button {
+    padding: 10px 14px;
+}
+
+.pagination-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+@media (max-width: 700px) {
+    .student-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .student-controls input,
+    .student-controls select {
+        width: 100%;
+    }
+
+    #studentPagination {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* ==========================================
+   ADVANCED AI PREDICTION DESIGN
+========================================== */
+
+.prediction-result-card {
+    margin-top: 30px;
+    padding: 30px;
+    background: linear-gradient(
+        135deg,
+        rgba(25, 36, 68, 0.95),
+        rgba(13, 23, 45, 0.95)
+    );
+    border: 1px solid rgba(130, 150, 220, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: predictionAppear 0.5s ease;
+}
+
+.prediction-result-card h3 {
+    color: #ffffff;
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.prediction-result-card > p {
+    color: #9eacd0;
+    font-size: 13px;
+}
+
+.prediction-outcome {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(120, 110, 255, 0.08);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    border-radius: 12px;
+}
+
+.prediction-outcome h2 {
+    margin-top: 12px;
+    font-size: 25px;
+}
+
+.prediction-probabilities {
+    margin-top: 30px;
+    display: grid;
+    gap: 22px;
+}
+
+.prediction-probabilities h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.prediction-probability-item {
+    width: 100%;
+}
+
+.prediction-probability-item .risk-progress-track {
+    height: 13px;
+    background: #202b45;
+    overflow: hidden;
+}
+
+.prediction-probability-item .risk-progress-fill {
+    transition: width 1.2s ease;
+}
+
+.prediction-result-card .subtitle {
+    margin-top: 25px;
+    line-height: 1.7;
+    font-size: 12px;
+}
+
+@keyframes predictionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 700px) {
+    .prediction-result-card {
+        padding: 20px;
+    }
+}
+
+/* =================================
+   STUDENT PROFILE DESIGN
+================================= */
+
+#studentProfile {
+    margin-top: 30px;
+    scroll-margin-top: 30px;
+}
+
+#studentProfile .prediction-result-card {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 32, 61, 0.98),
+        rgba(10, 19, 39, 0.98)
+    );
+    border: 1px solid rgba(130, 150, 255, 0.25);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+#studentProfile h3 {
+    color: #b9a8ff;
+    font-size: 17px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+#studentProfile .prediction-probabilities {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#studentProfile .prediction-probabilities p {
+    background: rgba(110, 130, 190, 0.08);
+    border: 1px solid rgba(140, 160, 210, 0.12);
+    border-radius: 12px;
+    padding: 17px;
+    color: #aebbd8;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#studentProfile .prediction-probabilities strong {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+#studentProfile button {
+    margin-top: 30px;
+    padding: 13px 25px;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: 10px;
+    background: rgba(130, 100, 255, 0.15);
+    color: #d9ceff;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#studentProfile button:hover {
+    background: rgba(130, 100, 255, 0.3);
+    box-shadow: 0 0 20px rgba(130, 100, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 700px) {
+    #studentProfile .prediction-result-card {
+        padding: 20px;
+    }
+
+    #studentProfile .prediction-probabilities {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   FUTURISTIC AI PREDICTION DESIGN
+========================================= */
+
+.prediction-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(130, 110, 255, 0.25);
+}
+
+.prediction-panel::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    right: -100px;
+    top: -120px;
+    background: rgba(112, 75, 255, 0.12);
+    filter: blur(70px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.prediction-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.prediction-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 16px 18px;
+    background: rgba(12, 20, 42, 0.9);
+    border: 1px solid rgba(140, 130, 255, 0.3);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+}
+
+.prediction-form input:focus {
+    border-color: #9878ff;
+    box-shadow: 0 0 18px rgba(137, 100, 255, 0.2);
+}
+
+.prediction-form button {
+    padding: 15px 25px;
+    background: linear-gradient(120deg, #7655ff, #438dff);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.prediction-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(118, 85, 255, 0.35);
+}
+
+/* AI RESULT CARD */
+
+#predictionResult {
+    margin-top: 30px;
+}
+
+#predictionResult .prediction-result-card {
+    position: relative;
+    padding: 30px;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(28, 34, 67, 0.98),
+        rgba(17, 25, 49, 0.98)
+    );
+    border: 1px solid rgba(132, 110, 255, 0.35);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+    animation: predictionAppear 0.6s ease;
+}
+
+#predictionResult h3 {
+    color: #ffffff;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+#predictionResult .eyebrow {
+    color: #a995ff;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+#predictionResult .prediction-probabilities {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+#predictionResult .prediction-probabilities p {
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: rgba(8, 15, 35, 0.7);
+    border: 1px solid rgba(145, 155, 210, 0.16);
+    border-radius: 14px;
+    color: #aebbd8;
+}
+
+#predictionResult .prediction-probabilities strong {
+    font-size: 25px;
+    color: #ffffff;
+}
+
+/* PREDICTION ANIMATION */
+
+@keyframes predictionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MODEL INFORMATION CARDS */
+
+#predictions .chart-grid {
+    margin-top: 25px;
+}
+
+#predictions .chart-grid .content-card {
+    border: 1px solid rgba(130, 110, 255, 0.18);
+    transition: 0.3s ease;
+}
+
+#predictions .chart-grid .content-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(130, 110, 255, 0.55);
+}
+
+/* OUTCOME BADGES */
+
+#predictions .outcome-badge {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+/* EXPLANATION CARD */
+
+#predictions .risk-note {
+    margin-top: 25px;
+    border-left: 3px solid #9272ff;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .prediction-form {
+        flex-direction: column;
+    }
+
+    .prediction-form input,
+    .prediction-form button {
+        width: 100%;
+    }
+
+    #predictionResult .prediction-probabilities {
+        grid-template-columns: 1fr;
+    }
+
+    #predictionResult .prediction-result-card {
+        padding: 20px;
+    }
+
+}
+
+/* FUTURISTIC AI PROBABILITY BARS */
+
+.ai-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.ai-complete-indicator {
+    color: #35e6ac;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.ai-probability-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.prediction-probability-item {
+    width: 100%;
+}
+
+.prediction-probability-item .risk-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #dce5ff;
+    font-size: 14px;
+}
+
+.prediction-probability-item .risk-progress-heading strong {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.prediction-probability-item .risk-progress-track {
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(5, 12, 30, 0.9);
+    border: 1px solid rgba(150, 160, 210, 0.15);
+}
+
+.prediction-probability-item .animated-ai-bar {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.prediction-probability-item .animated-ai-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.35),
+        transparent
+    );
+    transform: translateX(-100%);
+    animation: aiBarShine 2s ease-in-out 0.8s;
+}
+
+.dropout-fill {
+    background: linear-gradient(90deg, #ff426d, #ff7894);
+    box-shadow: 0 0 15px rgba(255, 66, 109, 0.4);
+}
+
+.enrolled-fill {
+    background: linear-gradient(90deg, #367fff, #65b7ff);
+    box-shadow: 0 0 15px rgba(54, 127, 255, 0.4);
+}
+
+.graduate-fill {
+    background: linear-gradient(90deg, #16c995, #58efbd);
+    box-shadow: 0 0 15px rgba(22, 201, 149, 0.4);
+}
+
+.ai-result-footer {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(150, 160, 210, 0.15);
+}
+
+.ai-result-footer span {
+    color: #a995ff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ai-result-footer p {
+    color: #aab7d4;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+@keyframes aiBarShine {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+@media (max-width: 600px) {
+    .ai-result-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   RISK ANALYSIS CHART DESIGN
+========================================== */
+
+#risk .chart-card {
+    margin-top: 25px;
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(22, 34, 62, 0.96),
+        rgba(13, 23, 45, 0.96)
+    );
+    border: 1px solid rgba(130, 155, 210, 0.15);
+}
+
+#risk .chart-card h3 {
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+#risk .chart-card .subtitle {
+    margin-bottom: 20px;
+}
+
+#risk .chart-card .chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    max-width: 550px;
+    margin: 15px auto 0;
+}
+
+@media (max-width: 600px) {
+
+    #risk .chart-card {
+        padding: 18px;
+    }
+
+    #risk .chart-card .chart-container {
+        height: 260px;
+    }
+
+}

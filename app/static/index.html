@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dropout Radar | AI Intelligence</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <div>
+                <h2>DROP<span>OUT</span></h2>
+                <small>RADAR INTELLIGENCE</small>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+
+            <a href="#dashboard" class="active"
+               onclick="showSection('dashboard', this)">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a href="#students"
+               onclick="showSection('students', this)">
+                <span>♙</span> Students
+            </a>
+
+            <a href="#predictions"
+               onclick="showSection('predictions', this)">
+                <span>⌁</span> Predictions
+            </a>
+
+            <a href="#risk"
+               onclick="showSection('risk', this)">
+                <span>◉</span> Risk Analysis
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="online-indicator"></div>
+
+            <div>
+                <strong>AI SYSTEM ONLINE</strong>
+                <small>Monitoring student success</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+
+            <div>
+                <p class="eyebrow">INTELLIGENCE PLATFORM / 2026</p>
+                <h1>Student Dropout Radar</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="live-status">● LIVE SYSTEM</span>
+                <div class="profile-icon">SR</div>
+            </div>
+
+        </div>
+
+
+        <!-- ====================================== -->
+        <!-- DASHBOARD -->
+        <!-- ====================================== -->
+
+        <section id="dashboard" class="page-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">OVERVIEW</p>
+                    <h2>Dashboard Overview</h2>
+
+                    <p class="subtitle">
+                        Monitor academic outcomes and student performance.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats">
+
+                <div class="stat-card purple-card">
+
+                    <div class="stat-top">
+                        <span>TOTAL STUDENTS</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+
+                    <h2 id="totalStudents">Loading...</h2>
+                    <p>Students in database</p>
+
+                </div>
+
+
+                <div class="stat-card red-card">
+
+                    <div class="stat-top">
+                        <span>DROPOUT STUDENTS</span>
+                        <span class="stat-icon">⚠</span>
+                    </div>
+
+                    <h2 id="dropoutStudents">Loading...</h2>
+                    <p>Recorded dropout outcomes</p>
+
+                </div>
+
+
+                <div class="stat-card blue-card">
+
+                    <div class="stat-top">
+                        <span>ENROLLED STUDENTS</span>
+                        <span class="stat-icon">⌁</span>
+                    </div>
+
+                    <h2 id="enrolledStudents">Loading...</h2>
+                    <p>Currently enrolled outcomes</p>
+
+                </div>
+
+
+                <div class="stat-card green-card">
+
+                    <div class="stat-top">
+                        <span>GRADUATED STUDENTS</span>
+                        <span class="stat-icon">✧</span>
+                    </div>
+
+                    <h2 id="graduateStudents">Loading...</h2>
+                    <p>Recorded graduate outcomes</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WELCOME BANNER -->
+            <div class="welcome-card">
+
+                <div>
+
+                    <p class="eyebrow">AI-POWERED ANALYSIS</p>
+
+                    <h2>Predict. Prevent. Empower.</h2>
+
+                    <p>
+                        Identify students who may be at risk and support
+                        better academic outcomes using machine learning.
+                    </p>
+
+                </div>
+
+                <button onclick="
+                    showSection(
+                        'predictions',
+                        document.querySelector('nav a:nth-child(3)')
+                    )
+                ">
+                    Run AI Prediction →
+                </button>
+
+            </div>
+
+
+            <!-- DASHBOARD CHARTS -->
+            <div class="chart-grid">
+
+                <div class="content-card chart-card">
+
+                    <p class="eyebrow">ACADEMIC DISTRIBUTION</p>
+                    <h3>Student Outcome Analysis</h3>
+
+                    <div class="chart-container">
+                        <canvas id="outcomeChart"></canvas>
+                    </div>
+
+                </div>
+
+
+                <div class="content-card chart-card">
+
+                    <p class="eyebrow">STUDENT STATISTICS</p>
+                    <h3>Outcome Comparison</h3>
+
+                    <div class="chart-container">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================== -->
+        <!-- STUDENTS -->
+        <!-- ====================================== -->
+
+        <section id="students" class="page-section" hidden>
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">DATABASE MANAGEMENT</p>
+                    <h2>Student Records</h2>
+
+                    <p class="subtitle">
+                        Explore and monitor student academic information.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="content-card">
+
+                <h3>Student Directory</h3>
+
+                <div class="student-controls">
+
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search student by name or ID..."
+                    >
+
+                    <select id="outcomeFilter">
+
+                        <option value="All">All Outcomes</option>
+                        <option value="Dropout">Dropout</option>
+                        <option value="Enrolled">Enrolled</option>
+                        <option value="Graduate">Graduate</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table class="student-table">
+
+                        <thead>
+                            <tr>
+                                <th>STUDENT ID</th>
+                                <th>STUDENT NAME</th>
+                                <th>ATTENDANCE</th>
+                                <th>AGE</th>
+                                <th>OUTCOME</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody">
+
+                            <tr>
+                                <td colspan="5">Loading students...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================== -->
+        <!-- PREDICTIONS -->
+        <!-- ====================================== -->
+
+        <section id="predictions" class="page-section" hidden>
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">
+                        MACHINE LEARNING ENGINE / RANDOM FOREST
+                    </p>
+
+                    <h2>AI Student Predictions</h2>
+
+                    <p class="subtitle">
+                        Generate intelligent academic outcome predictions
+                        using machine learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="welcome-card">
+
+                <div>
+
+                    <p class="eyebrow">PREDICTIVE INTELLIGENCE</p>
+
+                    <h2>Discover Academic Outcomes.</h2>
+
+                    <p>
+                        Analyze student records using the trained Random
+                        Forest classification model and estimate possible
+                        academic outcomes.
+                    </p>
+
+                </div>
+
+                <div class="stat-icon">✦</div>
+
+            </div>
+
+
+            <div class="content-card prediction-panel">
+
+                <p class="eyebrow">PREDICTION MODULE</p>
+
+                <h3>Run Student Analysis</h3>
+
+                <p class="subtitle">
+                    Enter a valid student ID from the student database.
+                </p>
+
+
+                <div class="prediction-form">
+
+                    <input
+                        type="number"
+                        id="studentId"
+                        placeholder="Enter Student ID (1 - 4424)"
+                        min="1"
+                        max="4424"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        onclick="predictStudent()"
+                    >
+                        Analyze Student →
+                    </button>
+
+                </div>
+
+
+                <div id="predictionResult"></div>
+
+            </div>
+
+
+            <div class="chart-grid">
+
+                <div class="content-card">
+
+                    <p class="eyebrow">MODEL INFORMATION</p>
+
+                    <h3>Random Forest Classifier</h3>
+
+                    <p>
+                        The system uses a trained Random Forest machine
+                        learning model to classify student academic outcomes.
+                    </p>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <p class="eyebrow">PREDICTION CATEGORIES</p>
+
+                    <h3>Three Possible Outcomes</h3>
+
+                    <p>
+                        <span class="outcome-badge dropout">
+                            Dropout
+                        </span>
+                    </p>
+
+                    <p>
+                        <span class="outcome-badge enrolled">
+                            Enrolled
+                        </span>
+                    </p>
+
+                    <p>
+                        <span class="outcome-badge graduate">
+                            Graduate
+                        </span>
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="content-card risk-note">
+
+                <h3>Understanding AI Predictions</h3>
+
+                <p>
+                    The probability values represent the model's estimated
+                    likelihood for each outcome. They are predictions based
+                    on available student data, not guaranteed future results.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ====================================== -->
+        <!-- RISK ANALYSIS -->
+        <!-- ====================================== -->
+
+        <section id="risk" class="page-section" hidden>
+
+            <div class="section-heading">
+
+                <div>
+
+                    <p class="eyebrow">ACADEMIC INTELLIGENCE</p>
+
+                    <h2>Risk Analysis</h2>
+
+                    <p class="subtitle">
+                        Analyze recorded student outcomes and identify
+                        areas that may need academic attention.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK STATISTICS -->
+            <div class="stats">
+
+                <div class="stat-card purple-card">
+
+                    <div class="stat-top">
+                        <span>TOTAL STUDENTS</span>
+                        <span class="stat-icon">♙</span>
+                    </div>
+
+                    <h2 id="riskTotalStudents">Loading...</h2>
+                    <p>Total student records</p>
+
+                </div>
+
+
+                <div class="stat-card red-card">
+
+                    <div class="stat-top">
+                        <span>DROPOUT STUDENTS</span>
+                        <span class="stat-icon">⚠</span>
+                    </div>
+
+                    <h2 id="riskDropoutCount">Loading...</h2>
+                    <p id="riskDropoutPercentage">Loading...</p>
+
+                </div>
+
+
+                <div class="stat-card blue-card">
+
+                    <div class="stat-top">
+                        <span>ENROLLED STUDENTS</span>
+                        <span class="stat-icon">⌁</span>
+                    </div>
+
+                    <h2 id="riskEnrolledCount">Loading...</h2>
+                    <p id="riskEnrolledPercentage">Loading...</p>
+
+                </div>
+
+
+                <div class="stat-card green-card">
+
+                    <div class="stat-top">
+                        <span>GRADUATED STUDENTS</span>
+                        <span class="stat-icon">✧</span>
+                    </div>
+
+                    <h2 id="riskGraduateCount">Loading...</h2>
+                    <p id="riskGraduatePercentage">Loading...</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK PROGRESS BARS -->
+            <div class="content-card risk-summary">
+
+                <p class="eyebrow">DATASET INSIGHTS</p>
+
+                <h3>Academic Outcome Summary</h3>
+
+                <p class="subtitle">
+                    Overview of the distribution of student outcomes
+                    in the dataset.
+                </p>
+
+
+                <div class="risk-progress-item">
+
+                    <div class="risk-progress-heading">
+                        <span>Dropout</span>
+                        <strong id="riskDropoutProgressText">0%</strong>
+                    </div>
+
+                    <div class="risk-progress-track">
+
+                        <div
+                            id="riskDropoutProgress"
+                            class="risk-progress-fill dropout-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="risk-progress-item">
+
+                    <div class="risk-progress-heading">
+                        <span>Enrolled</span>
+                        <strong id="riskEnrolledProgressText">0%</strong>
+                    </div>
+
+                    <div class="risk-progress-track">
+
+                        <div
+                            id="riskEnrolledProgress"
+                            class="risk-progress-fill enrolled-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="risk-progress-item">
+
+                    <div class="risk-progress-heading">
+                        <span>Graduate</span>
+                        <strong id="riskGraduateProgressText">0%</strong>
+                    </div>
+
+                    <div class="risk-progress-track">
+
+                        <div
+                            id="riskGraduateProgress"
+                            class="risk-progress-fill graduate-fill">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- NEW RISK ANALYSIS DOUGHNUT CHART -->
+            <div class="content-card chart-card">
+
+                <p class="eyebrow">VISUAL ANALYTICS</p>
+
+                <h3>Student Outcome Distribution</h3>
+
+                <p class="subtitle">
+                    Visual comparison of recorded student outcomes.
+                </p>
+
+                <div class="chart-container">
+                    <canvas id="riskOutcomeChart"></canvas>
+                </div>
+
+            </div>
+
+
+            <!-- EXPLANATION -->
+            <div class="content-card risk-note">
+
+                <h3>Understanding These Results</h3>
+
+                <p>
+                    These statistics represent recorded outcomes from the
+                    student dataset. They describe past academic outcomes
+                    and should not be interpreted as future dropout predictions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            STUDENT DROPOUT RADAR
+            <span>•</span>
+            AI INTELLIGENCE PLATFORM
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- PROJECT JAVASCRIPT -->
+    <script src="/static/script.js"></script>
+
+
+
+    <!-- ====================================== -->
+    <!-- DASHBOARD AND RISK CHART INITIALIZATION -->
+    <!-- ====================================== -->
+
+    <script>
+
+        let riskOutcomeChartInstance = null;
+
+        document.addEventListener("DOMContentLoaded", async function () {
+
+            try {
+
+                const response = await fetch("/api/dashboard");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load chart data");
+                }
+
+                const data = await response.json();
+
+                const dropout = Number(data.dropout_students);
+                const enrolled = Number(data.enrolled_students);
+                const graduate = Number(data.graduate_students);
+
+                const labels = [
+                    "Dropout",
+                    "Enrolled",
+                    "Graduate"
+                ];
+
+                const values = [
+                    dropout,
+                    enrolled,
+                    graduate
+                ];
+
+
+                // ==================================
+                // DASHBOARD DOUGHNUT CHART
+                // ==================================
+
+                const outcomeCanvas =
+                    document.getElementById("outcomeChart");
+
+                if (outcomeCanvas && window.Chart) {
+
+                    new Chart(outcomeCanvas, {
+
+                        type: "doughnut",
+
+                        data: {
+
+                            labels: labels,
+
+                            datasets: [{
+
+                                data: values,
+
+                                backgroundColor: [
+                                    "#ff5277",
+                                    "#438dff",
+                                    "#24c995"
+                                ],
+
+                                borderColor: "#111a30",
+                                borderWidth: 4,
+                                hoverOffset: 12
+
+                            }]
+
+                        },
+
+                        options: {
+
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            plugins: {
+
+                                legend: {
+
+                                    position: "bottom",
+
+                                    labels: {
+                                        color: "#dce5ff",
+                                        padding: 20,
+                                        usePointStyle: true
+                                    }
+
+                                },
+
+                                tooltip: {
+
+                                    callbacks: {
+
+                                        label: function(context) {
+
+                                            return context.label + ": " +
+                                                context.raw.toLocaleString();
+
+                                        }
+
+                                    }
+
+                                }
+
+                            },
+
+                            cutout: "65%"
+
+                        }
+
+                    });
+
+                }
+
+
+                // ==================================
+                // DASHBOARD BAR CHART
+                // ==================================
+
+                const comparisonCanvas =
+                    document.getElementById("comparisonChart");
+
+                if (comparisonCanvas && window.Chart) {
+
+                    new Chart(comparisonCanvas, {
+
+                        type: "bar",
+
+                        data: {
+
+                            labels: labels,
+
+                            datasets: [{
+
+                                label: "Number of Students",
+
+                                data: values,
+
+                                backgroundColor: [
+                                    "rgba(255,82,119,0.8)",
+                                    "rgba(67,141,255,0.8)",
+                                    "rgba(36,201,149,0.8)"
+                                ],
+
+                                borderRadius: 9,
+                                borderSkipped: false
+
+                            }]
+
+                        },
+
+                        options: {
+
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            plugins: {
+
+                                legend: {
+                                    display: false
+                                }
+
+                            },
+
+                            scales: {
+
+                                x: {
+
+                                    ticks: {
+                                        color: "#dce5ff"
+                                    },
+
+                                    grid: {
+                                        display: false
+                                    }
+
+                                },
+
+                                y: {
+
+                                    beginAtZero: true,
+
+                                    ticks: {
+                                        color: "#9eacd0"
+                                    },
+
+                                    grid: {
+                                        color: "rgba(150,170,210,0.12)"
+                                    }
+
+                                }
+
+                            }
+
+                        }
+
+                    });
+
+                }
+
+
+                // ==================================
+                // RISK ANALYSIS DOUGHNUT CHART
+                // ==================================
+
+                function createRiskChart() {
+
+                    const riskCanvas =
+                        document.getElementById("riskOutcomeChart");
+
+                    if (!riskCanvas || !window.Chart) return;
+
+                    if (riskOutcomeChartInstance) {
+                        riskOutcomeChartInstance.destroy();
+                    }
+
+                    riskOutcomeChartInstance = new Chart(riskCanvas, {
+
+                        type: "doughnut",
+
+                        data: {
+
+                            labels: labels,
+
+                            datasets: [{
+
+                                data: values,
+
+                                backgroundColor: [
+                                    "#ff5277",
+                                    "#438dff",
+                                    "#24c995"
+                                ],
+
+                                borderColor: "#111a30",
+                                borderWidth: 4,
+                                hoverOffset: 15
+
+                            }]
+
+                        },
+
+                        options: {
+
+                            responsive: true,
+                            maintainAspectRatio: false,
+
+                            plugins: {
+
+                                legend: {
+
+                                    position: "bottom",
+
+                                    labels: {
+                                        color: "#dce5ff",
+                                        padding: 20,
+                                        usePointStyle: true
+                                    }
+
+                                },
+
+                                tooltip: {
+
+                                    callbacks: {
+
+                                        label: function(context) {
+
+                                            const total = context.dataset.data.reduce(
+                                                (sum, value) => sum + value,
+                                                0
+                                            );
+
+                                            const percentage = total > 0
+                                                ? (context.raw / total) * 100
+                                                : 0;
+
+                                            return context.label + ": " +
+                                                context.raw.toLocaleString() +
+                                                " (" +
+                                                percentage.toFixed(2) +
+                                                "%)";
+
+                                        }
+
+                                    }
+
+                                }
+
+                            },
+
+                            cutout: "65%"
+
+                        }
+
+                    });
+
+                }
+
+
+                // Create chart when Risk Analysis is opened
+                const riskLink = document.querySelector(
+                    'nav a[href="#risk"]'
+                );
+
+                if (riskLink) {
+
+                    riskLink.addEventListener("click", function() {
+
+                        setTimeout(createRiskChart, 100);
+
+                    });
+
+                }
+
+                console.log("Dashboard charts loaded successfully.");
+
+            } catch (error) {
+
+                console.error("Chart loading error:", error);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>
